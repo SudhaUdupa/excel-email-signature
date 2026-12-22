@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Color Corporation — Email Signature Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 32px 20px;
+    background-color: #f4f7f5;
+    color: #222222;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(20, 91, 47, 0.07);
+    border: 1px solid #e1e8e3;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #145B2F;
+  }
+  p.subtitle {
+    margin: 0 0 20px 0;
+    font-size: 13.5px;
+    color: #5a665f;
+    line-height: 1.4;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #333333;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    border: 1.5px solid #d5dfd9;
+    border-radius: 7px;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+  }
+  input:focus {
+    outline: none;
+    border-color: #148441;
+  }
+  .hint {
+    font-size: 11.5px;
+    color: #77827b;
+    margin-top: 3px;
+  }
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eaeaea;
+  }
+  .preview-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+  }
+  .preview-box {
+    background: #ffffff;
+    border: 1.5px dashed #cbd6cf;
+    border-radius: 10px;
+    padding: 32px 20px;
+    overflow-x: auto;
+  }
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background-color: #145B2F;
+    color: #ffffff;
+    flex: 1;
+  }
+  .btn-primary:hover {
+    background-color: #148441;
+  }
+  .btn-secondary {
+    background-color: #eef3f0;
+    color: #145B2F;
+  }
+  .btn-secondary:hover {
+    background-color: #dfe9e3;
+  }
+  .toast {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background-color: #e6f5ec;
+    color: #145B2F;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #b8dfc6;
+  }
+  .instructions {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eaeaea;
+    font-size: 13px;
+    color: #555555;
+    line-height: 1.55;
+  }
+  .instructions strong {
+    color: #145B2F;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Left Panel: Input Form -->
+  <div class="card">
+    <h1>Excel Color Corporation</h1>
+    <p class="subtitle">Enter your details below to generate your official email signature.</p>
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" value="Umang Shah" placeholder="e.g. Umang Shah" oninput="updateSignature()">
+    </div>
+
+    <div class="field">
+      <label for="jobTitle">Job Title (Optional)</label>
+      <input type="text" id="jobTitle" value="" placeholder="e.g. Technical Sales Manager" oninput="updateSignature()">
+      <div class="hint">Leave blank to match the clean PDF layout.</div>
+    </div>
+
+    <div class="field">
+      <label for="mobilePhone">Direct / Mobile Phone (Optional)</label>
+      <input type="tel" id="mobilePhone" value="8477341270" placeholder="e.g. 8477341270" oninput="updateSignature()">
+      <div class="hint">Leave blank if you don't use a direct line.</div>
+    </div>
+
+    <div class="field">
+      <label for="officePhone">Office Phone</label>
+      <input type="tel" id="officePhone" value="+01 9001001001" placeholder="e.g. +01 9001001001" oninput="updateSignature()">
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" value="umang@excel.com" placeholder="e.g. name@excelcolors.com" oninput="updateSignature()">
+    </div>
+
+    <div class="field">
+      <label for="address">Office Address</label>
+      <input type="text" id="address" value="220 Bond Street, Elk Grove village, IL 60007" oninput="updateSignature()">
+    </div>
+
+    <div class="field">
+      <label for="website">Website URL</label>
+      <input type="text" id="website" value="http://www.excelcolors.com/" oninput="updateSignature()">
+    </div>
+  </div>
+
+  <!-- Right Panel: Live Preview & Copy Controls -->
+  <div class="card">
+    <div class="preview-header">
+      <h2>Live Email Signature Preview</h2>
+      <span style="font-size: 12px; color: #148441; font-weight: 500;">Exact 470px Layout &bull; 425&times;92px ISO Banner</span>
+    </div>
+
+    <!-- Rendered Signature Container -->
+    <div class="preview-box" id="signatureWrapper">
+      <table id="emailSignature" cellpadding="0" cellspacing="0" border="0" style="font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #333333; width: 470px; max-width: 100%; border-collapse: collapse; background-color: #ffffff;">
+        
+        <!-- Top Block: Square Rounded Tile (Left) + Contact Column (Right), 4px clearance above 92px badge -->
+        <tr>
+          <td style="padding: 0 0 4px 0;">
+            <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+              <tr>
+                
+                <!-- Left Column: Square Rounded Brand Tile (132x132px + 24px gap = 156px matching PDF x=156.27) -->
+                <td valign="bottom" style="width: 132px; padding-right: 24px;">
+                  <a id="sigLogoLink" href="http://www.excelcolors.com/" target="_blank" style="text-decoration: none; display: block;">
+                    <img src="https://sudhaudupa.github.io/excel-email-signature/Excel_logo.jpg?v=7" alt="Excel Color Corporation" width="132" height="132" style="display: block; width: 132px; height: 132px; border-radius: 14px; border: 0; object-fit: cover;">
+                  </a>
+                </td>
+
+                <!-- Right Column: Name (20px) + 5 Contact Rows (15px, 19.2px step) matching PDF 1:1 -->
+                <td valign="bottom" style="padding: 0;">
+                  
+                  <!-- Full Name: Roboto Medium (500), 20px, #333333 -->
+                  <div id="sigName" style="font-family: 'Roboto', Arial, sans-serif; font-size: 20px; font-weight: 500; color: #333333; line-height: 1.15; letter-spacing: -0.1px; margin-bottom: 8px;">
+                    Umang Shah
+                  </div>
+
+                  <!-- Optional Job Title -->
+                  <div id="sigTitle" style="display: none; font-family: 'Roboto', Arial, sans-serif; font-size: 12.5px; font-weight: 500; color: #148441; line-height: 1.25; margin-top: -4px; margin-bottom: 7px;">
+                  </div>
+
+                  <!-- Contact Info Rows (15px Roboto Regular, 18px icon column matching PDF x=174.55) -->
+                  <table cellpadding="0" cellspacing="0" border="0" style="font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; line-height: 1.2; border-collapse: collapse;">
+                    
+                    <!-- Row 1: Direct / Mobile Phone -->
+                    <tr id="rowMobile">
+                      <td valign="middle" align="center" style="width: 15px; padding: 0 7px 3px 0; line-height: 1;">
+                        <img src="https://sudhaudupa.github.io/excel-email-signature/icon-phone.png?v=7" alt="Direct" height="13" style="display: inline-block; height: 13px; width: auto; border: 0; vertical-align: middle;">
+                      </td>
+                      <td valign="middle" style="padding: 0 0 3px 0; white-space: nowrap;">
+                        <a id="sigMobile" href="tel:8477341270" style="font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; text-decoration: none;">8477341270</a>
+                      </td>
+                    </tr>
+
+                    <!-- Row 2: Office Phone -->
+                    <tr id="rowOffice">
+                      <td valign="middle" align="center" style="width: 15px; padding: 0 7px 3px 0; line-height: 1;">
+                        <img src="https://sudhaudupa.github.io/excel-email-signature/icon-mobile.png?v=7" alt="Office" height="13" style="display: inline-block; height: 13px; width: auto; border: 0; vertical-align: middle;">
+                      </td>
+                      <td valign="middle" style="padding: 0 0 3px 0; white-space: nowrap;">
+                        <a id="sigOffice" href="tel:+019001001001" style="font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; text-decoration: none;">+01 9001001001</a>
+                      </td>
+                    </tr>
+
+                    <!-- Row 3: Email Address -->
+                    <tr id="rowEmail">
+                      <td valign="middle" align="center" style="width: 15px; padding: 0 7px 3px 0; line-height: 1;">
+                        <img src="https://sudhaudupa.github.io/excel-email-signature/icon-email.png?v=7" alt="Email" height="11" style="display: inline-block; height: 11px; width: auto; border: 0; vertical-align: middle;">
+                      </td>
+                      <td valign="middle" style="padding: 0 0 3px 0; white-space: nowrap;">
+                        <a id="sigEmail" href="mailto:umang@excel.com" style="font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; text-decoration: none;">umang@excel.com</a>
+                      </td>
+                    </tr>
+
+                    <!-- Row 4: Office Address -->
+                    <tr id="rowAddress">
+                      <td valign="middle" align="center" style="width: 15px; padding: 0 7px 3px 0; line-height: 1;">
+                        <img src="https://sudhaudupa.github.io/excel-email-signature/icon-location.png?v=7" alt="Location" height="13" style="display: inline-block; height: 13px; width: auto; border: 0; vertical-align: middle;">
+                      </td>
+                      <td id="sigAddress" valign="middle" style="padding: 0 0 3px 0; font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; white-space: nowrap;">
+                        220 Bond Street, Elk Grove village, IL 60007
+                      </td>
+                    </tr>
+
+                    <!-- Row 5: Website -->
+                    <tr id="rowWebsite">
+                      <td valign="middle" align="center" style="width: 15px; padding: 0 7px 0 0; line-height: 1;">
+                        <img src="https://sudhaudupa.github.io/excel-email-signature/icon-website.png?v=7" alt="Website" height="13" style="display: inline-block; height: 13px; width: auto; border: 0; vertical-align: middle;">
+                      </td>
+                      <td valign="middle" style="padding: 0; white-space: nowrap;">
+                        <a id="sigWebsite" href="http://www.excelcolors.com/" target="_blank" style="font-family: 'Roboto', Arial, sans-serif; font-size: 15px; font-weight: 400; color: #333333; text-decoration: none;">http://www.excelcolors.com/</a>
+                      </td>
+                    </tr>
+
+                  </table>
+                </td>
+
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Bottom ISO 9001:2015 Strip + Badge Lockup Image (424.7 x 91.4 pt -> exact 425 x 92 px 1:1 match) -->
+        <tr>
+          <td style="padding: 0;">
+            <img src="https://sudhaudupa.github.io/excel-email-signature/iso-banner.png?v=7" alt="An ISO 9001:2015 Certified Company" width="425" height="92" style="display: block; width: 425px; height: 92px; max-width: 100%; border: 0;">
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-primary" onclick="copySignature()">Copy Signature (For Gmail &amp; Outlook)</button>
+      <button type="button" class="btn-secondary" onclick="copyRawHTML()">Copy Raw HTML</button>
+    </div>
+
+    <div id="toast" class="toast">Copied! Now paste (Ctrl+V / Cmd+V) directly into your email signature settings.</div>
+
+    <div class="instructions">
+      <strong>How to add to your email client:</strong>
+      <ol style="margin: 6px 0 0 0; padding-left: 18px;">
+        <li>Click <strong>Copy Signature</strong> above.</li>
+        <li>Open <strong>Gmail</strong> (Settings &rarr; See all settings &rarr; General &rarr; Signature) or <strong>Outlook</strong> (Settings &rarr; Mail &rarr; Compose and reply).</li>
+        <li>Click inside the signature editor box, press <strong>Ctrl+V</strong> (or <strong>Cmd+V</strong> on Mac), and click <strong>Save Changes</strong>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  function cleanTel(num) {
+    return num.replace(/[^+\d]/g, '');
+  }
+
+  function formatHrefUrl(url) {
+    if (!url) return 'http://www.excelcolors.com/';
+    if (/^https?:\/\//i.test(url)) return url;
+    return 'http://' + url;
+  }
+
+  function updateSignature() {
+    const name = document.getElementById('fullName').value.trim();
+    const title = document.getElementById('jobTitle').value.trim();
+    const mobile = document.getElementById('mobilePhone').value.trim();
+    const office = document.getElementById('officePhone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const website = document.getElementById('website').value.trim();
+
+    document.getElementById('sigName').textContent = name || 'Your Name';
+
+    const titleEl = document.getElementById('sigTitle');
+    if (title) {
+      titleEl.textContent = title;
+      titleEl.style.display = 'block';
+    } else {
+      titleEl.style.display = 'none';
+    }
+
+    const rowMobile = document.getElementById('rowMobile');
+    if (mobile) {
+      const sigMobile = document.getElementById('sigMobile');
+      sigMobile.textContent = mobile;
+      sigMobile.href = 'tel:' + cleanTel(mobile);
+      rowMobile.style.display = 'table-row';
+    } else {
+      rowMobile.style.display = 'none';
+    }
+
+    const rowOffice = document.getElementById('rowOffice');
+    if (office) {
+      const sigOffice = document.getElementById('sigOffice');
+      sigOffice.textContent = office;
+      sigOffice.href = 'tel:' + cleanTel(office);
+      rowOffice.style.display = 'table-row';
+    } else {
+      rowOffice.style.display = 'none';
+    }
+
+    const rowEmail = document.getElementById('rowEmail');
+    if (email) {
+      const sigEmail = document.getElementById('sigEmail');
+      sigEmail.textContent = email;
+      sigEmail.href = 'mailto:' + email;
+      rowEmail.style.display = 'table-row';
+    } else {
+      rowEmail.style.display = 'none';
+    }
+
+    const rowAddress = document.getElementById('rowAddress');
+    if (address) {
+      document.getElementById('sigAddress').textContent = address;
+      rowAddress.style.display = 'table-row';
+    } else {
+      rowAddress.style.display = 'none';
+    }
+
+    const rowWebsite = document.getElementById('rowWebsite');
+    const sigLogoLink = document.getElementById('sigLogoLink');
+    if (website) {
+      const sigWebsite = document.getElementById('sigWebsite');
+      const fullUrl = formatHrefUrl(website);
+      sigWebsite.textContent = website;
+      sigWebsite.href = fullUrl;
+      sigLogoLink.href = fullUrl;
+      rowWebsite.style.display = 'table-row';
+    } else {
+      sigLogoLink.href = 'http://www.excelcolors.com/';
+      rowWebsite.style.display = 'none';
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+  }
+
+  function copySignature() {
+    const sigEl = document.getElementById('emailSignature');
+    const range = document.createRange();
+    range.selectNode(sigEl);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    try {
+      document.execCommand('copy');
+      showToast('Signature copied! Paste (Ctrl+V / Cmd+V) directly into Gmail or Outlook.');
+    } catch (err) {
+      alert('Please select the preview box manually and press Ctrl+C / Cmd+C.');
+    }
+    selection.removeAllRanges();
+  }
+
+  function copyRawHTML() {
+    const sigHTML = document.getElementById('emailSignature').outerHTML;
+    navigator.clipboard.writeText(sigHTML).then(() => {
+      showToast('Raw HTML table code copied to clipboard!');
+    });
+  }
+</script>
+
+</body>
+</html>
